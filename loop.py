@@ -213,6 +213,10 @@ def suche_register_pfade(start=None, extra=None):
 
 
 def lade_register(pfad):
+    # eine lokale register.lokal.json daneben hat vorrang (bleibt aus git raus)
+    lokal = os.path.join(os.path.dirname(pfad), "register.lokal.json")
+    if os.path.isfile(lokal):
+        pfad = lokal
     try:
         with open(pfad, encoding="utf-8") as f:
             daten = json.load(f)
